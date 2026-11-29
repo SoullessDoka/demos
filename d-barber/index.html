@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>D' Barber | Samambaia Norte - Brasília</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--a:#e63946;--bg:#121014;--t:#f3f1ec;--m:#a9a59c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.demo{background:var(--a);color:#111;text-align:center;font-size:13px;font-weight:600;padding:6px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-family:Oswald;font-size:22px;letter-spacing:1px;text-transform:uppercase}
+.logo b{color:var(--a)}
+nav a{margin-left:18px;font-size:14px;color:var(--m)}
+nav a:hover{color:var(--t)}
+@media(max-width:640px){nav{display:none}}
+.hero{position:relative;overflow:hidden;padding:90px 0 80px}
+.hero:before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 70% 30%,color-mix(in srgb,var(--a) 35%,transparent),transparent 45%),repeating-linear-gradient(115deg,#ffffff05 0 2px,transparent 2px 22px);animation:sh 18s linear infinite}
+@keyframes sh{to{transform:translateX(8%) rotate(3deg)}}
+.hero .wrap{position:relative}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #ffffff22;border-radius:99px;padding:6px 14px;font-size:13px;color:var(--m)}
+.pill i{color:var(--a);font-style:normal}
+h1{font-family:Oswald;font-size:clamp(42px,8vw,84px);line-height:1;text-transform:uppercase;margin:18px 0 14px}
+h1 span{color:var(--a)}
+.hero p{font-size:19px;color:var(--m);max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:10px;font-weight:600;transition:.2s}
+.btn.p{background:var(--a);color:#111}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 10px 30px color-mix(in srgb,var(--a) 40%,transparent)}
+.btn.s{border:1px solid #ffffff30}
+.btn.s:hover{border-color:var(--a)}
+section{padding:70px 0}
+h2{font-family:Oswald;font-size:36px;text-transform:uppercase;margin-bottom:8px}
+h2+p{color:var(--m);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.srv{display:flex;justify-content:space-between;align-items:center;background:#ffffff08;border:1px solid #ffffff12;border-radius:12px;padding:18px}
+.srv b{color:var(--a);font-family:Oswald;font-size:20px}
+.note{font-size:12px;color:var(--m);margin-top:12px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.ph{aspect-ratio:3/4;border-radius:14px;display:flex;align-items:flex-end;padding:14px;position:relative;overflow:hidden}
+.ph:after{content:"✂";position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);font-size:54px;opacity:.18}
+.ph span{font-family:Oswald;text-transform:uppercase;letter-spacing:1px}
+.rate{display:flex;gap:28px;flex-wrap:wrap;align-items:center;background:linear-gradient(120deg,color-mix(in srgb,var(--a) 18%,transparent),transparent);border:1px solid #ffffff14;border-radius:16px;padding:28px}
+.rate .n{font-family:Oswald;font-size:64px;color:var(--a);line-height:1}
+.stars{color:var(--a);font-size:22px;letter-spacing:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+ul.h{list-style:none}
+ul.h li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed #ffffff18}
+ul.h b{font-weight:600}
+iframe{width:100%;height:100%;min-height:280px;border:0;border-radius:14px;filter:grayscale(.3) contrast(1.1)}
+footer{border-top:1px solid #ffffff14;padding:30px 0 90px;color:var(--m);font-size:14px;text-align:center}
+.float{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;border-radius:99px;padding:14px 20px;font-weight:600;box-shadow:0 8px 24px #0006;z-index:9}
+.rv{opacity:0;transform:translateY(24px);transition:.7s}
+.rv.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="demo">Prévia de demonstração feita para a D' Barber</div>
+<header><div class="wrap"><a class="logo" href="#">D' Barber <b>✂</b></a><nav><a href="#servicos">Serviços</a><a href="#cortes">Cortes</a><a href="#horarios">Horários</a><a href="#local">Como chegar</a></nav></div></header>
+<section class="hero"><div class="wrap">
+<span class="pill"><i>★ 4,9</i> no Google · 77 avaliações</span>
+<h1>D' Barber<br><span>Samambaia Norte</span></h1>
+<p>Técnica e respeito no seu horário.</p>
+<div class="cta"><a class="btn p" href="https://wa.me/5561981778607?text=Ol%C3%A1%2C%20D%27%20Barber%21%20Quero%20agendar%20um%20hor%C3%A1rio." target="_blank">Agendar pelo WhatsApp</a><a class="btn s" href="https://www.google.com/maps/search/?api=1&query=D%27%20Barber%20QN%20208%2C%20Conjunto%20E%2C%20Lote%203%2C%20Loja%201%20-%20Samambaia%20Norte%20Bras%C3%ADlia%20DF" target="_blank">Ver rota</a></div>
+</div></section>
+<section id="servicos" class="rv"><div class="wrap">
+<h2>Serviços</h2><p>Escolha o seu e garanta o horário.</p>
+<div class="grid"><div class="srv"><span>Corte masculino</span><b>R$ 35</b></div><div class="srv"><span>Barba completa</span><b>R$ 30</b></div><div class="srv"><span>Corte + barba</span><b>R$ 60</b></div><div class="srv"><span>Sobrancelha</span><b>R$ 15</b></div><div class="srv"><span>Pigmentação</span><b>R$ 25</b></div><div class="srv"><span>Corte infantil</span><b>R$ 30</b></div></div>
+<p class="note">Valores ilustrativos: entram os preços reais da barbearia.</p>
+</div></section>
+<section id="cortes" class="rv"><div class="wrap">
+<h2>Cortes</h2><p>Espaço para as fotos dos trabalhos da equipe.</p>
+<div class="gal"><div class="ph" style="background:linear-gradient(135deg,#2a2a2a,#555)"><span>Degradê</span></div><div class="ph" style="background:linear-gradient(135deg,#3a2f25,#7a5c3e)"><span>Social</span></div><div class="ph" style="background:linear-gradient(135deg,#1f2a30,#4a6070)"><span>Barba</span></div><div class="ph" style="background:linear-gradient(135deg,#2b2233,#5e4a70)"><span>Navalhado</span></div></div>
+</div></section>
+<section class="rv"><div class="wrap">
+<div class="rate"><div class="n">4,9</div><div><div class="stars">★★★★★</div><div>Nota no Google com 77 avaliações de clientes.</div></div></div>
+</div></section>
+<section id="horarios" class="rv"><div class="wrap two">
+<div><h2>Horários</h2><p>Atendimento com e sem agendamento.</p><ul class="h"><li><span>Segunda</span><b>9h–20h</b></li><li><span>Terça</span><b>9h–20h</b></li><li><span>Quarta</span><b>9h–20h</b></li><li><span>Quinta</span><b>9h–20h</b></li><li><span>Sexta</span><b>9h–20h</b></li><li><span>Sábado</span><b>9h–20h</b></li><li><span>Domingo</span><b>9h–16h</b></li></ul></div>
+<div id="local"><h2>Como chegar</h2><p>QN 208, Conjunto E, Lote 3, Loja 1 - Samambaia Norte</p><iframe loading="lazy" src="https://maps.google.com/maps?q=QN%20208%2C%20Conjunto%20E%2C%20Lote%203%2C%20Loja%201%20-%20Samambaia%20Norte%2C%20Bras%C3%ADlia%20-%20DF&output=embed"></iframe></div>
+</div></section>
+<footer>D' Barber · QN 208, Conjunto E, Lote 3, Loja 1 - Samambaia Norte · Brasília - DF</footer>
+<a class="float" href="https://wa.me/5561981778607?text=Ol%C3%A1%2C%20D%27%20Barber%21%20Quero%20agendar%20um%20hor%C3%A1rio." target="_blank">💬 Agendar</a>
+<script>const o=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.15});document.querySelectorAll('.rv').forEach(e=>o.observe(e));</script>
+</body>
+</html>
