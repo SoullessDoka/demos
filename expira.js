@@ -52,7 +52,9 @@
     "estilo-diva": "2026-12-04T20:00:00-03:00",
     "vips-beleza-estetica": "2026-12-04T20:00:00-03:00",
     "lina-estetica": "2026-12-04T20:00:00-03:00",
-    "petalas-esmalteria": "2026-12-04T20:00:00-03:00"
+    "petalas-esmalteria": "2026-12-04T20:00:00-03:00",
+    // empresa de crédito (protótipo): ajustar pra envio + 72h quando mandar
+    "mr-promotora-de-credito": "2026-12-05T20:00:00-03:00"
     // euro-barber: em negociação, não expira
   };
 
