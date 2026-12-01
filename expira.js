@@ -1,0 +1,132 @@
+/* Validade das prévias.
+   Cada prévia fica no ar até a data abaixo (horário de Brasília).
+   Pra reativar uma prévia, é só mudar a data dela. Pra nunca expirar, apague a linha.
+   Prévia que não está na lista não expira. */
+(function () {
+  var VALIDADE = {
+    // enviadas antes de 01/12: 72h contadas a partir de 01/12
+    "barbearia-aguas-claras": "2026-12-04T20:00:00-03:00",
+    "barbearia-brasil": "2026-12-04T20:00:00-03:00",
+    "barbearia-brasil-prime": "2026-12-04T20:00:00-03:00",
+    "barbearia-costta": "2026-12-04T20:00:00-03:00",
+    "barbearia-do-black": "2026-12-04T20:00:00-03:00",
+    "barbearia-do-ze": "2026-12-04T20:00:00-03:00",
+    "barbearia-dos-amigos": "2026-12-04T20:00:00-03:00",
+    "barbearia-falcao": "2026-12-04T20:00:00-03:00",
+    "barbearia-firas": "2026-12-04T20:00:00-03:00",
+    "barbearia-jp": "2026-12-04T20:00:00-03:00",
+    "barbearia-london-club": "2026-12-04T20:00:00-03:00",
+    "barbearia-tio-marcos": "2026-12-04T20:00:00-03:00",
+    "cappola": "2026-12-04T20:00:00-03:00",
+    "d-barber": "2026-12-04T20:00:00-03:00",
+    "dr-barbershop": "2026-12-04T20:00:00-03:00",
+    "el-patron-316": "2026-12-04T20:00:00-03:00",
+    "guga-barber": "2026-12-04T20:00:00-03:00",
+    "lone-wolf": "2026-12-04T20:00:00-03:00",
+    "mathaus": "2026-12-04T20:00:00-03:00",
+    "novo-seculo": "2026-12-04T20:00:00-03:00",
+    "rafinha-barbershop": "2026-12-04T20:00:00-03:00",
+    "ricos-barbearia": "2026-12-04T20:00:00-03:00",
+    "sim-senhor-barbearia": "2026-12-04T20:00:00-03:00",
+    "stilo-jhow-barbearia": "2026-12-04T20:00:00-03:00",
+    "velha-historia": "2026-12-04T20:00:00-03:00",
+    // enviadas em 01/12 às 15:55
+    "barbearia-edelson-costa": "2026-12-04T16:00:00-03:00",
+    "barbearia-santomen": "2026-12-04T16:00:00-03:00",
+    "clemente-barber-studio": "2026-12-04T16:00:00-03:00",
+    "elite-coiffeur": "2026-12-04T16:00:00-03:00",
+    "garage-barber-shop": "2026-12-04T16:00:00-03:00",
+    "irlan-barber": "2026-12-04T16:00:00-03:00",
+    "jair-cabeleireiros": "2026-12-04T16:00:00-03:00",
+    "jhonny-bravo": "2026-12-04T16:00:00-03:00",
+    "langamer-barber": "2026-12-04T16:00:00-03:00",
+    "luis-lima-concept-hair": "2026-12-04T16:00:00-03:00",
+    "mr-barber": "2026-12-04T16:00:00-03:00"
+    // euro-barber: em negociação, não expira
+  };
+
+  var partes = location.pathname.split("/").filter(Boolean);
+  var slug = partes[partes.length - 1] === "index.html" ? partes[partes.length - 2] : partes[partes.length - 1];
+  if (!slug || !VALIDADE[slug]) return;
+  var fim = new Date(VALIDADE[slug]).getTime();
+  if (isNaN(fim)) return;
+  var resta = fim - Date.now();
+  var doc = document.documentElement;
+
+  function css(txt) {
+    var s = document.createElement("style");
+    s.textContent = txt;
+    (document.head || doc).appendChild(s);
+  }
+  function quandoPronto(fn) {
+    if (document.readyState !== "loading") fn();
+    else document.addEventListener("DOMContentLoaded", fn);
+  }
+
+  if (resta <= 0) {
+    doc.className += " previa-expirada";
+    css(
+      "html.previa-expirada,html.previa-expirada body{overflow:hidden!important;height:100%}" +
+      "html.previa-expirada body>*:not(#px-tela){display:none!important}" +
+      "html.previa-expirada body::before,html.previa-expirada body::after{display:none!important}" +
+      "#px-tela{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;" +
+      "background:radial-gradient(120% 80% at 50% 0%,#24201a 0%,#0d0c0b 60%,#070707 100%);color:#efe9df;" +
+      "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;text-align:center}" +
+      "#px-tela .px-box{max-width:420px;width:100%}" +
+      "#px-tela .px-ico{width:64px;height:64px;margin:0 auto 22px;border-radius:50%;border:1px solid rgba(201,162,92,.45);display:flex;align-items:center;justify-content:center;color:#c9a25c}" +
+      "#px-tela .px-tag{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#c9a25c;margin:0 0 12px}" +
+      "#px-tela h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:30px;line-height:1.2;margin:0 0 14px;color:#fff}" +
+      "#px-tela p{font-size:15.5px;line-height:1.6;color:#bdb5a8;margin:0 0 12px}" +
+      "#px-tela .px-nome{color:#efe9df;font-weight:600}" +
+      "#px-tela .px-cta{margin-top:26px;padding:16px 18px;border-radius:14px;border:1px solid rgba(201,162,92,.35);background:rgba(201,162,92,.08);font-size:15px;line-height:1.5;color:#efe9df}" +
+      "#px-tela .px-cta b{color:#d8b674}"
+    );
+    quandoPronto(function () {
+      var t = document.createElement("div");
+      t.id = "px-tela";
+      t.innerHTML =
+        '<div class="px-box">' +
+        '<div class="px-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12M6 22h12M7 2v4.5a5 5 0 0 0 2.2 4.1L12 12l2.8 1.4A5 5 0 0 1 17 17.5V22M17 2v4.5a5 5 0 0 1-2.2 4.1L12 12l-2.8 1.4A5 5 0 0 0 7 17.5V22"/></svg></div>' +
+        '<p class="px-tag">Prévia encerrada</p>' +
+        "<h1>Esta prévia expirou</h1>" +
+        '<p>O site de demonstração da <span class="px-nome"></span> ficou disponível por 72 horas e saiu do ar.</p>' +
+        '<div class="px-cta">Quer ver de novo ou colocar o site no ar?<br><b>Responda a mensagem do Victor no WhatsApp</b> que ele reativa pra você.</div>' +
+        "</div>";
+      var nome = (document.title || "").split(/\s+[|·]\s+/)[0] || "sua barbearia";
+      t.querySelector(".px-nome").textContent = nome;
+      document.body.appendChild(t);
+      document.title = "Prévia expirada · " + nome;
+    });
+    return;
+  }
+
+  // Ainda no ar: aviso discreto com o tempo restante
+  var horas = Math.floor(resta / 3600000);
+  var texto = horas >= 1
+    ? "Prévia disponível por mais " + horas + (horas === 1 ? " hora" : " horas")
+    : "Prévia disponível por menos de 1 hora";
+  css(
+    "#px-aviso{position:fixed;left:50%;top:84px;transform:translate(-50%,-12px);z-index:2147483646;opacity:0;" +
+    "display:flex;align-items:center;gap:8px;max-width:calc(100% - 32px);padding:8px 10px 8px 14px;border-radius:999px;" +
+    "background:rgba(14,13,12,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(201,162,92,.4);" +
+    "color:#efe9df;font:500 13px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;" +
+    "box-shadow:0 10px 30px -8px rgba(0,0,0,.6);transition:opacity .5s,transform .5s;white-space:nowrap}" +
+    "#px-aviso.px-on{opacity:1;transform:translate(-50%,0)}" +
+    "#px-aviso i{width:7px;height:7px;border-radius:50%;background:#d8b674;flex:none;box-shadow:0 0 0 3px rgba(216,182,116,.2)}" +
+    "#px-aviso button{all:unset;cursor:pointer;color:#9d968a;font-size:16px;line-height:1;padding:0 4px}"
+  );
+  quandoPronto(function () {
+    var a = document.createElement("div");
+    a.id = "px-aviso";
+    a.setAttribute("role", "status");
+    a.innerHTML = '<i></i><span></span><button type="button" aria-label="Fechar">×</button>';
+    a.querySelector("span").textContent = texto;
+    document.body.appendChild(a);
+    function some() { a.classList.remove("px-on"); setTimeout(function () { a.remove(); }, 600); }
+    a.querySelector("button").onclick = some;
+    setTimeout(function () { a.classList.add("px-on"); }, 900);
+    setTimeout(some, 9000);
+    // se o tempo acabar com a página aberta, mostra a tela de expirada
+    if (resta < 2147483647) setTimeout(function () { location.reload(); }, resta + 1000);
+  });
+})();
