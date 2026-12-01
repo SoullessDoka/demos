@@ -41,7 +41,18 @@
     "jhonny-bravo": "2026-12-04T16:00:00-03:00",
     "langamer-barber": "2026-12-04T16:00:00-03:00",
     "luis-lima-concept-hair": "2026-12-04T16:00:00-03:00",
-    "mr-barber": "2026-12-04T16:00:00-03:00"
+    "mr-barber": "2026-12-04T16:00:00-03:00",
+    // salões e estética, enviados em 01/12 à noite
+    "studio-silvana-barros": "2026-12-04T20:00:00-03:00",
+    "studio-priscila-sodre": "2026-12-04T20:00:00-03:00",
+    "beleza-clara": "2026-12-04T20:00:00-03:00",
+    "studio-lw-oliveira": "2026-12-04T20:00:00-03:00",
+    "victoria-cardoso-estetica": "2026-12-04T20:00:00-03:00",
+    "cristiane-chaveiro-estetica": "2026-12-04T20:00:00-03:00",
+    "estilo-diva": "2026-12-04T20:00:00-03:00",
+    "vips-beleza-estetica": "2026-12-04T20:00:00-03:00",
+    "lina-estetica": "2026-12-04T20:00:00-03:00",
+    "petalas-esmalteria": "2026-12-04T20:00:00-03:00"
     // euro-barber: em negociação, não expira
   };
 
