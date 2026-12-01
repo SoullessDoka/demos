@@ -16,7 +16,7 @@
     "barbearia-firas": "2026-12-04T20:00:00-03:00",
     "barbearia-jp": "2026-12-04T20:00:00-03:00",
     "barbearia-london-club": "2026-12-04T20:00:00-03:00",
-    "barbearia-tio-marcos": "2026-12-04T20:00:00-03:00",
+    "barbearia-tio-marcos": "2026-12-01T18:00:00-03:00", // tirada do ar a pedido do Victor (lead respondeu)
     "cappola": "2026-12-04T20:00:00-03:00",
     "d-barber": "2026-12-04T20:00:00-03:00",
     "dr-barbershop": "2026-12-04T20:00:00-03:00",
