@@ -79,7 +79,8 @@ section{position:relative;padding:clamp(72px,12vw,128px) 0}
 .top{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
 .top.solid{background:rgba(4,26,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--linha)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
-.brand img{height:46px;width:auto}
+.brand img{height:54px;width:120px;object-fit:cover;transform:scale(1.25);transform-origin:left center}
+footer .brand img{transform-origin:center}
 .nav{display:none;gap:28px;font-size:.88rem;font-weight:500;color:var(--suave)}
 .nav a:hover{color:#fff}
 .top .btn{padding:10px 18px;min-height:42px;font-size:.86rem}
@@ -105,7 +106,7 @@ section{position:relative;padding:clamp(72px,12vw,128px) 0}
 .hero-art .ring{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--g-500),var(--g-700) 70%);box-shadow:0 40px 90px -30px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.12)}
 .hero-art .ring::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px dashed rgba(127,217,154,.35);animation:rot 60s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
-.hero-art .couple{position:absolute;left:4%;right:4%;bottom:0;width:92%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.hero-art .couple{position:absolute;left:4%;right:4%;bottom:0;width:92%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
 .hero-art .fl{position:absolute;width:30%;filter:drop-shadow(0 18px 22px rgba(0,0,0,.5));animation:float 6s ease-in-out infinite}
 .hero-art .f1{left:-4%;top:14%}
 .hero-art .f2{right:-6%;top:6%;animation-delay:-2s}
@@ -127,7 +128,7 @@ section{position:relative;padding:clamp(72px,12vw,128px) 0}
 .goal{scroll-snap-align:start;position:relative;border-radius:var(--radius);padding:20px;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;text-align:left;
   background:linear-gradient(165deg,rgba(13,149,47,.28),rgba(4,26,11,.6) 70%);border:1px solid var(--linha);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
 .goal:hover{transform:translateY(-6px);border-color:rgba(127,217,154,.5)}
-.goal img{position:absolute;right:-8%;top:6%;width:88%;height:62%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 18px 20px rgba(0,0,0,.5))}
+.goal img{position:absolute;right:-14%;top:-2%;width:110%;height:72%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 18px 20px rgba(0,0,0,.5))}
 .goal:hover img{transform:scale(1.06) translateX(-4px)}
 .goal .ic{position:absolute;right:18px;top:18px;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:rgba(127,217,154,.1);border:1px solid rgba(127,217,154,.25)}
 .goal .ic svg{width:44px;height:44px;stroke:var(--g-300)}
@@ -368,7 +369,7 @@ footer .demo{display:block;margin-top:14px;font-size:.74rem;opacity:.7}
 
 <footer>
   <div class="wrap">
-    <a href="#inicio" class="brand"><img id="logoFoot" alt="MR Promotora de Crédito" style="height:64px"></a>
+    <a href="#inicio" class="brand"><img id="logoFoot" alt="MR Promotora de Crédito" style="height:64px;width:140px"></a>
     <div>MR Promotora de Crédito · CNPJ 51.376.586/0001-24</div>
     <div>Torre Empresarial JK Shopping, Av. Hélio Prates, Sala 401 · Taguatinga, DF</div>
     <p class="legal">A simulação não garante a aprovação do crédito. Valores, prazos e condições dependem de análise.</p>
@@ -393,16 +394,16 @@ const EMPRESA = {
 };
 const GP = "https://files.greatpages.com.br/arquivos/paginas_editor/408241-";
 const IMG = {
-  logo: GP+"e1bb5671787c2c872af25dbafb735632.png",
-  casal: GP+"ad52f25d416d198d4312765709939dc1.png",
-  casa: GP+"d0808fd80b5b28b629cdefc0b41974fb.png",
-  jet: GP+"3b90a7c4c19b5fc312624304a958c65b.png",
-  moto: GP+"da8ae23db9f5bad0deb4627f97967f7a.png",
-  maquina: GP+"9dfe506365fdc1524374f47539ee4b06.png",
-  caminhao: GP+"dc255bf0cabf17ad37280cc20a14bd9d.png",
+  logo: GP+"ad52f25d416d198d4312765709939dc1.png",
+  casal: GP+"d0808fd80b5b28b629cdefc0b41974fb.png",
+  casa: GP+"3b90a7c4c19b5fc312624304a958c65b.png",
+  jet: GP+"da8ae23db9f5bad0deb4627f97967f7a.png",
+  moto: GP+"9dfe506365fdc1524374f47539ee4b06.png",
+  maquina: GP+"dc255bf0cabf17ad37280cc20a14bd9d.png",
+  caminhao: GP+"4f4f5e8ea3b64e28983e2cd03e8a0b63.png",
 };
 // fotos de clientes publicadas no site atual (seção "time de referências")
-const REFS = ["4f4f5e8ea3b64e28983e2cd03e8a0b63","7528226675f66656867491093d33ed05","cb6adf763e7c005fbba94dde39ddf567","87b7c3034a706844ac3f20bd3ff8b88b","0487990cde34b20537f1690f14a79bd6","d53835c63a8431b98fa245efd2508ca8","f8d031d02bf8beb3567662096df772c8","d1a66f0a48020bcfb3d431d21ffcee19","99c2403d33dfff6ebb5b7d98775fbb3b","ed9ed2a6a47972e3c43678381bb90293","77b719e95b21ea09ebe0acee313a9952","97f552058b18086d0a5daf153defdc73","d498a123f1297512b5e280e56920c6f0","e2a352ea80de7a90d0db8670d3a100b2"].map(id => GP+id+".png");
+const REFS = ["7528226675f66656867491093d33ed05","cb6adf763e7c005fbba94dde39ddf567","87b7c3034a706844ac3f20bd3ff8b88b","0487990cde34b20537f1690f14a79bd6","d53835c63a8431b98fa245efd2508ca8","f8d031d02bf8beb3567662096df772c8","d1a66f0a48020bcfb3d431d21ffcee19","99c2403d33dfff6ebb5b7d98775fbb3b","ed9ed2a6a47972e3c43678381bb90293","77b719e95b21ea09ebe0acee313a9952","97f552058b18086d0a5daf153defdc73","d498a123f1297512b5e280e56920c6f0","e2a352ea80de7a90d0db8670d3a100b2","261126414adf45becf7b5867cbc2c9dc"].map(id => GP+id+".png");
 
 const ICON = {
   carro:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M3 13l2-5a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 8l2 5v4h-2M3 13v4h2M3 13h18"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg>',
